@@ -11,7 +11,11 @@ S1, S2, P1, M2, F1, F2, F3. P2 code and offline tests.
 
 The app does not use Supabase for now. At the user's request a dummy login (`frontend/lib/auth.ts`) covers it until the MVP, so M3 is not done. The Supabase sign-in code is saved in `docs/m3-supabase-signin.patch` (no lockfile; reinstall `@supabase/ssr@0.12.7` and `@supabase/supabase-js@2.121.0`). On 2026-12-26 public sign-up in the Supabase project was still on (`disable_signup: false`).
 
+## Gemini
+P3a code is done: `agents/shared/providers/gemini.ts`, offline tests pass. `.env` is set to `gemini` / `gemini-helium`. The live check is pending an API key from Google AI Studio; a live tool round trip is also unverified. Free tier: synthetic data only.
+
 ## Next step
+First: the user adds `GEMINI_API_KEY` to `.env`, then run `npm run check:provider` to finish P3a, and P4 follows. Otherwise:
 The user picks one: F4, or finishing P2 (Claude credential, `AI_PROVIDER=anthropic`, `ANTHROPIC_MODEL`, `npm run check:provider` with approval).
 
 ## Known limitations

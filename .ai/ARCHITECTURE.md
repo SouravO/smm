@@ -26,7 +26,7 @@ Built so far: the provider interface (`agents/shared/provider.ts`), the mock and
 ## Agent engine
 An agent is a function: **input + business context + provider + tools → structured result**. It receives everything it needs as arguments.
 
-- **Provider interface:** one small interface (messages and tool definitions in; text, tool calls, stop reason and token usage out) with `mock`, `anthropic` and (P3) `openai` implementations. Opaque `providerContent` is copied back unchanged across turns. `AI_PROVIDER` and the model variables are read server-side only.
+- **Provider interface:** one small interface (messages and tool definitions in; text, tool calls, stop reason and token usage out) with `mock`, `anthropic`, `gemini` and (P3) `openai` implementations. Opaque `providerContent` is copied back unchanged across turns. `AI_PROVIDER` and the model variables are read server-side only.
 - **Data interfaces:** agents read business context and memory through interfaces. POC: local files. MVP: Supabase adapters.
 - **Runtime:** POC agents run from a local command (no server). This keeps them movable to Edge Functions, Next.js server code or a later Node.js backend. Use only APIs that work in both Node and Deno, or isolate the difference in an adapter.
 - **Frontend package:** `frontend/` has its own `package.json` and limits Turbopack to its folder. If it needs to import `agents/` (M8), revisit `turbopack.root`.
@@ -35,7 +35,7 @@ An agent is a function: **input + business context + provider + tools → struct
 ```
 User → Next.js → Edge Function / server code (auth + business check)
                    → load that business's context and memory
-                   → agent → provider (Claude / OpenAI) and tools
+                   → agent → provider (Claude / Gemini / OpenAI) and tools
                    → save draft
 User reviews → approve → publish/spend step checks the stored approval → Meta APIs
 Results and conversions → Postgres → analytics → memory → next run

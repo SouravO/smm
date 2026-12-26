@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27
+- P3a (in progress): added the Gemini provider (Interactions API, no new dependency) and offline tests; live check pending.
+
 ## 2026-12-26
 - Initialized project structure, configuration and documentation.
 - Recorded product vision, architecture, decisions and the POC, MVP and Production roadmap.

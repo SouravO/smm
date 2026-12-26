@@ -6,7 +6,7 @@ Shared rules for Claude Code, Codex and OpenCode. This file is the source of tru
 Internal, multi-business AI marketing platform that generates qualified leads and online sales at lower acquisition cost. Full vision: `.ai/PROJECT.md`. Current status: `.ai/HANDOFF.md`.
 
 ## Stack
-Next.js + TypeScript, Supabase (Postgres, Auth, Storage, Edge Functions), TypeScript agents, Claude / OpenAI / mock providers, npm. Design: `.ai/ARCHITECTURE.md`.
+Next.js + TypeScript, Supabase (Postgres, Auth, Storage, Edge Functions), TypeScript agents, Claude / Gemini / OpenAI / mock providers, npm. Design: `.ai/ARCHITECTURE.md`.
 
 ## Folders
 - `frontend/`: Next.js app

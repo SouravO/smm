@@ -28,6 +28,8 @@
 | Sample money is shown in USD (an assumption) | No country or currency has been chosen |
 | Acquisition cost on screen means ad spend divided by conversions | One stated definition, calculated in code |
 | Until the MVP, a dummy login replaces Supabase sign-in | User's choice |
+| Gemini is used for POC testing, through the Interactions API with plain `fetch`, stateless | The user has only a Gemini key; Google recommends this API for new code |
+| Gemini free tier gets synthetic data only | Google may use and human-review free-tier prompts, so real business data (P15) needs the paid tier or another provider |
 
 ## Proposed by the architect, accepted when P1 was started (2026-12-26)
 | Decision | Reason |
