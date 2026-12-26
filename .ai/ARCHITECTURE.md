@@ -1,18 +1,52 @@
 # Architecture
 
-Everything here is planned. Nothing is built.
+Everything here is planned. Nothing is built. Reasons are in `DECISIONS.md`.
 
-## Components
-- `frontend/`: Next.js + TypeScript UI
-- `supabase/`: Database, Auth, Storage, Edge Functions
-- `agents/`: TypeScript agents, each self-contained
-- AI providers: Claude and OpenAI, chosen by `AI_PROVIDER`
+## Principles
+- Supabase-first. No dedicated server, containers or agent framework until a requirement calls for one.
+- The agent engine is plain TypeScript and never imports Supabase or Next.js.
+- Business workflows never name a model or provider.
+- Every piece of business data belongs to exactly one business.
+- Approval for publishing and spending is enforced in code, never by a prompt.
 
-There is no separate Node.js server.
+## Modules
+| Module | Responsibility | Must not |
+|--------|----------------|----------|
+| `frontend/` | Next.js UI: businesses, content, approvals, analytics | Hold secrets or call AI providers from the browser |
+| `supabase/` | Postgres, Auth, Storage, Edge Functions, RLS, scheduled jobs, adapters that connect agents to data | Contain marketing logic |
+| `agents/<name>/` | One agent: instructions, tools, skills, execution logic, tests | Import Supabase |
+| `agents/shared/` | Provider interface and providers, shared types, data interfaces | Depend on any one agent |
+| `vendor/` | Original third-party source, unmodified | Be imported at runtime |
 
-## Proposed principles (not yet designed or approved)
-- Business data is isolated per business, enforced with Row Level Security.
-- Provider-specific code stays behind one small shared interface.
+## Agent engine
+An agent is a function: **input + business context + provider + tools → structured result**. It receives everything it needs as arguments.
 
-## Open questions
-- Where do agents run: Supabase Edge Functions (Deno, with execution limits) or Next.js server code?
+- **Provider interface:** one small interface (messages and tool definitions in; text, tool calls and token usage out) with `mock`, `anthropic` and `openai` implementations. `AI_PROVIDER` and the model variables are read server-side only.
+- **Data interfaces:** agents read business context and memory through interfaces. POC: local files. MVP: Supabase adapters.
+- **Runtime:** POC agents run from a local command (no server). This keeps them movable to Edge Functions, Next.js server code or a later Node.js backend. Use only APIs that work in both Node and Deno, or isolate the difference in an adapter.
+
+## Data flow (MVP)
+```
+User → Next.js → Edge Function / server code (auth + business check)
+                   → load that business's context and memory
+                   → agent → provider (Claude / OpenAI) and tools
+                   → save draft
+User reviews → approve → publish/spend step checks the stored approval → Meta APIs
+Results and conversions → Postgres → analytics → memory → next run
+```
+
+## Security
+- RLS on every business table, keyed by business membership, with tests that one business cannot read another's rows.
+- Server code using the secret key bypasses RLS, so it must check business membership itself.
+- AI keys and Meta tokens stay server-side. Meta tokens are stored encrypted.
+- Web pages, comments and competitor content are untrusted data. Agents that read them get no publish or spend tools.
+- An approval covers one exact item and budget. Changing either needs a new approval.
+
+## Scaling: add only when the trigger happens
+| Trigger (measured) | Change |
+|--------------------|--------|
+| Agent runs exceed Edge Function limits | Background queue, or move the engine to a Node.js backend |
+| Many long or concurrent jobs | Dedicated worker |
+| Agent orchestration code becomes hard to maintain | Evaluate an agent framework |
+| Retrieval over memory is inadequate | Vector search (pgvector in Supabase first) |
+| AI cost or latency too high | Caching, cheaper models per task |

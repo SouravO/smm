@@ -1,9 +1,42 @@
 # Decisions
 
-## 2026-12-26
-- Stages: POC → MVP → Production.
-- Stack: Next.js + TypeScript, Supabase, TypeScript agents, npm.
-- AI providers: Claude and OpenAI, configurable through environment variables.
-- No Docker, Kubernetes, LangChain, separate Node.js server or unnecessary infrastructure.
-- Each agent lives in its own folder.
-- `AGENTS.md` and `.ai/` are the shared context for Claude Code, Codex and OpenCode.
+## Confirmed (by the user, 2026-12-26)
+| Decision | Reason |
+|----------|--------|
+| Internal, multi-business platform | One system for businesses across industries |
+| Success is leads, acquisition cost, conversions, sales, revenue | Social activity is only a means |
+| POC → MVP → Production, one tested feature at a time | Validate before building more |
+| Supabase-first: Next.js + TypeScript, Postgres, Auth, Storage, Edge Functions | Little infrastructure to run |
+| npm | Chosen package manager |
+| Agents are independent TypeScript modules, one folder each, with shared provider interfaces | Maintainable and movable |
+| Agent engine independent of Supabase | Can move to a Node.js backend without a rewrite |
+| Claude, OpenAI and mock providers, configured server-side | No model lock-in; testing without keys |
+| No Docker, Kubernetes, LangChain or dedicated Node.js server initially; add later only if justified | Avoid unneeded complexity |
+| Human approval for real spend and external publishing | Protect money and brands |
+| Never fabricate business data or results | Decisions must rest on real evidence |
+| Workspace isolation | Protect each business's data |
+| Vendor permitted original skill source after review; adapt to TypeScript | No dependency on the GitHub repository |
+| `AGENTS.md` and `.ai/` are shared context for Claude Code, Codex and OpenCode | One source of truth |
+| Commit and next task only after approval | User keeps control |
+
+## Proposed (by the architect, awaiting approval)
+| Proposal | Reason |
+|----------|--------|
+| POC runs from a local command with data in files | Tests the intelligence before building a platform |
+| Tests with the built-in `node:test`; TypeScript and `@types/node` as the only dev dependencies | Fewest dependencies |
+| Metrics calculated in code, not by the model | Accurate, testable numbers |
+| POC experiment launched manually in Ads Manager | No Meta integration needed to validate |
+
+## Unresolved
+| Question | Needed by |
+|----------|-----------|
+| Which business type for the synthetic data? | P4 |
+| Official provider SDKs or plain `fetch`? | P2 |
+| Which web search or fetch source for research? | P7a |
+| Which permitted source for competitor ads? | P7b |
+| Which skill to adapt first? | P9 |
+| Which real business, and who authorizes its data? | P15 |
+| Experiment budget, success metric and lead tracking? | P16 |
+| Where do agents run in the MVP: Edge Functions or Next.js server code? | M8 |
+| Which image generation provider? | M11 |
+| Which country are we in? It affects Meta Muse access (Meta describes a US developer preview for Muse Spark) and privacy obligations. | M17, R7 |

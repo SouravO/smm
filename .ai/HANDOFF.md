@@ -1,11 +1,16 @@
 # Handoff
 
 ## State (2026-12-26)
-Structure, configuration and documentation created. No application code, dependencies or integrations.
+Project knowledge, architecture and roadmap are documented. No application code, dependencies, vendored source or integrations.
+
+## Done
+S1, S2.
 
 ## Next step
-Agree the POC scope with the user before building anything.
+P1 in `TASKS.md`, once the user approves it: TypeScript and test setup, provider interface, mock provider.
 
-## Open questions
-- Which businesses and which first use case should the POC cover?
-- Where do agents run? (see `ARCHITECTURE.md`)
+## Known limitations
+- The reference repo has had a preliminary check only (see `PROJECT.md`); the full review is P8.
+- Meta API requirements and Meta Muse access are unverified (M1, R7).
+
+Open questions are in `DECISIONS.md`.
