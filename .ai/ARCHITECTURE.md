@@ -1,6 +1,6 @@
 # Architecture
 
-Everything here is planned. Nothing is built. Reasons are in `DECISIONS.md`.
+Built so far: the provider interface (`agents/shared/provider.ts`) and the mock provider. Everything else is planned. Reasons are in `DECISIONS.md`.
 
 ## Principles
 - Supabase-first. No dedicated server, containers or agent framework until a requirement calls for one.

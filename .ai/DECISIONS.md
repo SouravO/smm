@@ -19,8 +19,8 @@
 | `AGENTS.md` and `.ai/` are shared context for Claude Code, Codex and OpenCode | One source of truth |
 | Commit and next task only after approval | User keeps control |
 
-## Proposed (by the architect, awaiting approval)
-| Proposal | Reason |
+## Proposed by the architect, accepted when P1 was started (2026-12-26)
+| Decision | Reason |
 |----------|--------|
 | POC runs from a local command with data in files | Tests the intelligence before building a platform |
 | Tests with the built-in `node:test`; TypeScript and `@types/node` as the only dev dependencies | Fewest dependencies |

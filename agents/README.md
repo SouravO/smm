@@ -1,6 +1,6 @@
 # Agents
 
-No agents yet.
+No agents yet. The provider interface and mock provider are in `shared/`.
 
 ```
 agents/
