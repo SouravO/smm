@@ -10,3 +10,4 @@
 - F1, F2: added Tailwind, shadcn/ui and the Aceternity sidebar, built the dashboard shell with sample data, and recorded the screen plan.
 - F3: redesigned the shell and built the Overview screen with sample data; replaced the root redirect page with a config redirect.
 - Redesigned the dashboard: neutral palette, new typeface, one lead metric with a weekly chart, flat sections instead of cards.
+- Added the Supabase MCP server to the project config and installed Supabase's agent skills (not yet authenticated).

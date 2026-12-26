@@ -6,6 +6,9 @@ The dashboard has a polished shell and a working Overview screen with labelled s
 ## Done
 S1, S2, P1, M2, F1, F2, F3. P2 code and offline tests.
 
+## Supabase
+`.mcp.json` points at project `uuydufmldvrzykugkabr` (write access; do not use with production data). The user still has to approve the server and authenticate; no tool has been called yet. Nothing in the database or `supabase/` has changed. Skills are in `.agents/skills/`.
+
 ## Next step
 The user picks one:
 - F4, the Business profile screen (`docs/frontend-screens.md`).

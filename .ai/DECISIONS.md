@@ -20,6 +20,7 @@
 | Commit and next task only after approval | User keeps control |
 | Claude is called through the official `@anthropic-ai/sdk` (recommended; user proceeded to P2) | Retries, timeouts, typed errors and types; runs on Node and Deno |
 | Dashboard UI: Aceternity UI (free components) with shadcn/ui, restrained style | Chosen by the user; tables and forms must stay readable |
+| Supabase MCP server, scoped to one project, with write access; Supabase agent skills installed | Lets coding tools work with the database and functions |
 | Screens show clearly labelled sample data until real data exists | Realistic layouts without passing off fabricated results |
 | Frontend screens are built ahead of the POC | User's choice |
 | Sidebar always open, grouped links | Hover-to-expand was awkward |
