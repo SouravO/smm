@@ -1,6 +1,6 @@
 # Architecture
 
-Built so far: the provider interface (`agents/shared/provider.ts`), the mock and Claude providers (the Claude one not yet verified live) and the provider selector. `frontend/` is a placeholder Next.js app. Everything else is planned.
+Built so far: the provider interface (`agents/shared/provider.ts`), the mock and Claude providers (the Claude one not yet verified live) and the provider selector. `frontend/` is a Next.js app shell and Overview screen with sample data and no backend. Everything else is planned.
 
 ## Principles
 - Supabase-first. No dedicated server, containers or agent framework until a requirement calls for one.
@@ -17,6 +17,11 @@ Built so far: the provider interface (`agents/shared/provider.ts`), the mock and
 | `agents/<name>/` | One agent: instructions, tools, skills, execution logic, tests | Import Supabase |
 | `agents/shared/` | Provider interface and providers, shared types, data interfaces | Depend on any one agent |
 | `vendor/` | Original third-party source, unmodified | Be imported at runtime |
+
+## Frontend
+- Routes: `/b/[businessId]/<screen>`. The screen list is `frontend/lib/screens.ts`; the shell is `frontend/components/app-shell.tsx`. Route files stay small; screen UI is in `frontend/components/screens/`.
+- Tailwind CSS v4, shadcn/ui and Aceternity UI. Copied components live in `frontend/components/ui/`.
+- Business IDs are checked against sample data only. This is not access control (M4).
 
 ## Agent engine
 An agent is a function: **input + business context + provider + tools → structured result**. It receives everything it needs as arguments.

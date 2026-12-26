@@ -35,6 +35,19 @@ One task at a time, in order. Tick a task only when its **Verify** line passes. 
 - [ ] P17 User launches it manually in Meta Ads Manager; import and analyze results (C8, C11, C12). Verify: figures match Ads Manager.
 - [ ] P18 POC review and go/no-go. Verify: decision recorded in `DECISIONS.md`.
 
+## Frontend (pulled forward)
+Screens use labelled sample data; the matching M tasks connect real data. Details: `docs/frontend-screens.md`.
+
+- [x] F1 Aceternity setup and app shell. Verify: builds; every nav link and the business switcher work by mouse and keyboard, including at phone width.
+- [x] F2 Record the screen plan. Verify: `docs/frontend-screens.md` exists.
+- [x] F3 Overview screen. Verify: meets the screen rules.
+- [ ] F4 Business profile screen. Verify: meets the screen rules.
+- [ ] F5 Research and strategy screens. Verify: meets the screen rules.
+- [ ] F6 Content and calendar screens. Verify: meets the screen rules.
+- [ ] F7 Approvals screen. Verify: meets the screen rules.
+- [ ] F8 Campaigns, leads and analytics screens. Verify: meets the screen rules.
+- [ ] F9 Settings and sign-in screens. Verify: meets the screen rules.
+
 ## Stage 2: MVP
 
 ### Platform

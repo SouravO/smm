@@ -19,6 +19,13 @@
 | `AGENTS.md` and `.ai/` are shared context for Claude Code, Codex and OpenCode | One source of truth |
 | Commit and next task only after approval | User keeps control |
 | Claude is called through the official `@anthropic-ai/sdk` (recommended; user proceeded to P2) | Retries, timeouts, typed errors and types; runs on Node and Deno |
+| Dashboard UI: Aceternity UI (free components) with shadcn/ui, restrained style | Chosen by the user; tables and forms must stay readable |
+| Screens show clearly labelled sample data until real data exists | Realistic layouts without passing off fabricated results |
+| Frontend screens are built ahead of the POC | User's choice |
+| Sidebar always open, grouped links | Hover-to-expand was awkward |
+| Neutral greys with one petrol accent, Schibsted Grotesk, hairlines instead of cards | The user found the indigo, card-grid design generic |
+| Sample money is shown in USD (an assumption) | No country or currency has been chosen |
+| Acquisition cost on screen means ad spend divided by conversions | One stated definition, calculated in code |
 
 ## Proposed by the architect, accepted when P1 was started (2026-12-26)
 | Decision | Reason |

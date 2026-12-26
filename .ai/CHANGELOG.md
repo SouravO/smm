@@ -7,3 +7,6 @@
 - P1: added TypeScript and test tooling, the provider interface and the mock provider.
 - P2 (in progress): added the Claude provider, provider selector and live-check command; live check pending.
 - M2 (early, at the user's request): scaffolded the Next.js app in `frontend/` with a placeholder page.
+- F1, F2: added Tailwind, shadcn/ui and the Aceternity sidebar, built the dashboard shell with sample data, and recorded the screen plan.
+- F3: redesigned the shell and built the Overview screen with sample data; replaced the root redirect page with a config redirect.
+- Redesigned the dashboard: neutral palette, new typeface, one lead metric with a weekly chart, flat sections instead of cards.
