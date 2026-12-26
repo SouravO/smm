@@ -65,12 +65,16 @@ export function createGeminiProvider(model: string, apiKey: string, fetchFn = fe
 }
 
 function toSteps(messages: Message[]): unknown[] {
+  // Gemini rejects a result without its function name, which only the call carries.
+  const names = new Map(
+    messages.flatMap((message) => (message.role === "assistant" ? (message.toolCalls ?? []) : [])).map((c) => [c.id, c.name]),
+  );
   return messages.flatMap((message): unknown[] => {
     if (message.role === "user") {
       return [{ type: "user_input", content: [{ type: "text", text: message.text }] }];
     }
     if (message.role === "tool") {
-      return [{ type: "function_result", call_id: message.toolCallId, result: message.result, is_error: message.isError }];
+      return [{ type: "function_result", call_id: message.toolCallId, name: names.get(message.toolCallId), result: message.result, is_error: message.isError }];
     }
     if (message.providerContent) return message.providerContent as unknown[];
     return [

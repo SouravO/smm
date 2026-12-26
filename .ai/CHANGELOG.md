@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-27
-- P3a (in progress): added the Gemini provider (Interactions API, no new dependency) and offline tests; live check pending.
+- P3a: added the Gemini provider (Interactions API, no new dependency) with offline tests; live text call and tool round trip passed. The live test caught a missing function name on tool results, now fixed.
 
 ## 2026-12-26
 - Initialized project structure, configuration and documentation.

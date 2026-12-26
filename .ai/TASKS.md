@@ -11,7 +11,7 @@ One task at a time, in order. Tick a task only when its **Verify** line passes. 
 ### Foundation
 - [x] P1 TypeScript and test setup, provider interface, mock provider (C15). Verify: a test and a type check pass with no API key and no network.
 - [ ] P2 Claude provider, selected by env (C15). Verify: tests with stubbed responses pass; one manual live call returns text and token usage; no key in git or logs.
-- [ ] P3a Gemini provider, selected by env (C15). Verify: tests with stubbed responses pass; one manual live call returns text and token usage; no key in git or logs.
+- [x] P3a Gemini provider, selected by env (C15). Verify: tests with stubbed responses pass; one manual live call returns text and token usage; no key in git or logs.
 - [ ] P3 OpenAI provider (C15). Verify: the same tests pass for it; switching `AI_PROVIDER` needs no code change.
 
 ### First agent

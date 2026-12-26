@@ -69,8 +69,8 @@ test("tool round trip replays the model steps unchanged", async () => {
   assert.deepEqual(requests[1].body.input, [
     userStep,
     ...steps,
-    { type: "function_result", call_id: "t1", result: "one" },
-    { type: "function_result", call_id: "t2", result: "failed", is_error: true },
+    { type: "function_result", call_id: "t1", name: "lookup", result: "one" },
+    { type: "function_result", call_id: "t2", name: "lookup", result: "failed", is_error: true },
   ]);
 });
 
