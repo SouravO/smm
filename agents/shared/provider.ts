@@ -15,7 +15,7 @@ export interface ToolCall {
 
 export type Message =
   | { role: "user"; text: string }
-  | { role: "assistant"; text: string; toolCalls?: ToolCall[] }
+  | { role: "assistant"; text: string; toolCalls?: ToolCall[]; providerContent?: unknown }
   | { role: "tool"; toolCallId: string; result: string; isError?: boolean };
 
 export interface GenerateRequest {
@@ -28,7 +28,10 @@ export interface GenerateRequest {
 export interface GenerateResponse {
   text: string;
   toolCalls: ToolCall[];
-  stopReason: "end" | "tool_use" | "max_tokens" | "other"; // max_tokens means cut off
+  // Opaque data the provider needs back (such as thinking blocks). Copy it,
+  // unchanged, into the assistant message when continuing a conversation.
+  providerContent?: unknown;
+  stopReason: "end" | "tool_use" | "max_tokens" | "refusal" | "other"; // max_tokens means cut off
   usage: { inputTokens: number; outputTokens: number };
 }
 

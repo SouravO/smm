@@ -2,7 +2,7 @@
 
 Internal, multi-business AI marketing platform that aims to generate qualified leads and online sales through research, content creation, Meta advertising and campaign optimization.
 
-**Status:** early POC. There is no app or agent yet; see [.ai/HANDOFF.md](.ai/HANDOFF.md).
+**Status:** early POC. There is a placeholder web page and no agent yet; see [.ai/HANDOFF.md](.ai/HANDOFF.md).
 
 ## Development
 Needs Node.js 22.18 or later.
@@ -11,7 +11,10 @@ Needs Node.js 22.18 or later.
 npm install
 npm test
 npm run typecheck
+npm run check:provider   # one live AI call using .env; costs money
 ```
+
+The web app is separate: see [frontend/README.md](frontend/README.md).
 
 ## Layout
 | Folder | Purpose |

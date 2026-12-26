@@ -1,6 +1,6 @@
 # Architecture
 
-Built so far: the provider interface (`agents/shared/provider.ts`) and the mock provider. Everything else is planned. Reasons are in `DECISIONS.md`.
+Built so far: the provider interface (`agents/shared/provider.ts`), the mock and Claude providers (the Claude one not yet verified live) and the provider selector. `frontend/` is a placeholder Next.js app. Everything else is planned.
 
 ## Principles
 - Supabase-first. No dedicated server, containers or agent framework until a requirement calls for one.
@@ -21,9 +21,10 @@ Built so far: the provider interface (`agents/shared/provider.ts`) and the mock 
 ## Agent engine
 An agent is a function: **input + business context + provider + tools → structured result**. It receives everything it needs as arguments.
 
-- **Provider interface:** one small interface (messages and tool definitions in; text, tool calls and token usage out) with `mock`, `anthropic` and `openai` implementations. `AI_PROVIDER` and the model variables are read server-side only.
+- **Provider interface:** one small interface (messages and tool definitions in; text, tool calls, stop reason and token usage out) with `mock`, `anthropic` and (P3) `openai` implementations. Opaque `providerContent` is copied back unchanged across turns. `AI_PROVIDER` and the model variables are read server-side only.
 - **Data interfaces:** agents read business context and memory through interfaces. POC: local files. MVP: Supabase adapters.
 - **Runtime:** POC agents run from a local command (no server). This keeps them movable to Edge Functions, Next.js server code or a later Node.js backend. Use only APIs that work in both Node and Deno, or isolate the difference in an adapter.
+- **Frontend package:** `frontend/` has its own `package.json` and limits Turbopack to its folder. If it needs to import `agents/` (M8), revisit `turbopack.root`.
 
 ## Data flow (MVP)
 ```

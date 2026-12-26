@@ -18,6 +18,7 @@
 | Vendor permitted original skill source after review; adapt to TypeScript | No dependency on the GitHub repository |
 | `AGENTS.md` and `.ai/` are shared context for Claude Code, Codex and OpenCode | One source of truth |
 | Commit and next task only after approval | User keeps control |
+| Claude is called through the official `@anthropic-ai/sdk` (recommended; user proceeded to P2) | Retries, timeouts, typed errors and types; runs on Node and Deno |
 
 ## Proposed by the architect, accepted when P1 was started (2026-12-26)
 | Decision | Reason |
@@ -31,7 +32,7 @@
 | Question | Needed by |
 |----------|-----------|
 | Which business type for the synthetic data? | P4 |
-| Official provider SDKs or plain `fetch`? | P2 |
+| Official OpenAI SDK or plain `fetch`? | P3 |
 | Which web search or fetch source for research? | P7a |
 | Which permitted source for competitor ads? | P7b |
 | Which skill to adapt first? | P9 |

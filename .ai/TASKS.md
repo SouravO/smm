@@ -39,7 +39,7 @@ One task at a time, in order. Tick a task only when its **Verify** line passes. 
 
 ### Platform
 - [ ] M1 Check current Meta requirements (app, business verification, permissions, app review) and start applications early. Verify: requirements and submission status recorded.
-- [ ] M2 Next.js app scaffold. Verify: builds and shows a page.
+- [x] M2 Next.js app scaffold. Verify: builds and shows a page. Done early, at the user's request.
 - [ ] M3 Supabase project and Auth, invite-only. Verify: only invited users can sign in.
 - [ ] M4 Businesses and membership with RLS (C1). Verify: tests show a user cannot read or write another business.
 - [ ] M5 Dashboard and business switcher (C1). Verify: two businesses show separate data.

@@ -9,10 +9,14 @@
   },
   "scripts": {
     "test": "node --test \"agents/**/*.test.ts\"",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "check:provider": "node --env-file-if-exists=.env agents/shared/check-provider.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }

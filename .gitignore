@@ -11,6 +11,7 @@ next-env.d.ts
 # Secrets
 .env
 .env.*
+*.pem
 !.env.example
 
 # Logs and OS files
