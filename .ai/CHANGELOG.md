@@ -11,3 +11,4 @@
 - F3: redesigned the shell and built the Overview screen with sample data; replaced the root redirect page with a config redirect.
 - Redesigned the dashboard: neutral palette, new typeface, one lead metric with a weekly chart, flat sections instead of cards.
 - Added the Supabase MCP server to the project config and installed Supabase's agent skills (not yet authenticated).
+- Added a temporary dummy login until the MVP; Supabase sign-in (M3) was built, then set aside as a patch.

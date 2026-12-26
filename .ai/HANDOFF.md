@@ -1,20 +1,21 @@
 # Handoff
 
 ## State (2026-12-26)
-The dashboard has a polished shell and a working Overview screen with labelled sample data; the other 10 screens are empty states. No backend, sign-in or AI connection in the app. P2 code is done; its live check is pending, so P2 is not ticked.
+The dashboard has a polished shell and a working Overview screen with labelled sample data; the other 10 screens are empty states. A dummy login is in place; no data backend or AI connection in the app. P2 code is done; its live check is pending, so P2 is not ticked.
 
 ## Done
 S1, S2, P1, M2, F1, F2, F3. P2 code and offline tests.
 
 ## Supabase
-`.mcp.json` points at project `uuydufmldvrzykugkabr` (write access; do not use with production data). The user still has to approve the server and authenticate; no tool has been called yet. Nothing in the database or `supabase/` has changed. Skills are in `.agents/skills/`.
+`.mcp.json` points at project `uuydufmldvrzykugkabr` (write access; do not use with production data). The MCP server is authenticated; only read-only calls have been made. No tables or migrations.
+
+The app does not use Supabase for now. At the user's request a dummy login (`frontend/lib/auth.ts`) covers it until the MVP, so M3 is not done. The Supabase sign-in code is saved in `docs/m3-supabase-signin.patch` (no lockfile; reinstall `@supabase/ssr@0.12.7` and `@supabase/supabase-js@2.121.0`). On 2026-12-26 public sign-up in the Supabase project was still on (`disable_signup: false`).
 
 ## Next step
-The user picks one:
-- F4, the Business profile screen (`docs/frontend-screens.md`).
-- Finish P2: set up a Claude credential (`ant auth login`, or `ANTHROPIC_API_KEY` in the root `.env`), set `AI_PROVIDER=anthropic` and `ANTHROPIC_MODEL`, then run `npm run check:provider` with approval.
+The user picks one: F4, or finishing P2 (Claude credential, `AI_PROVIDER=anthropic`, `ANTHROPIC_MODEL`, `npm run check:provider` with approval).
 
 ## Known limitations
+- The dummy login is not security: its password is in the repo and its cookie can be forged. Replace it (M3) before any real data or public deployment.
 - An unknown business ID shows the not-found page but returns HTTP 200, because the page streams.
 - The phone menu does not trap focus or return it to the menu button.
 - After switching business, keyboard focus goes back to the top of the page.

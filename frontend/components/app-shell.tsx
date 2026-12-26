@@ -3,6 +3,7 @@
 import { IconSelector } from "@tabler/icons-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { signOut } from "@/app/login/actions";
 import { screenIcons } from "@/components/screen-icons";
 import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
 import { businesses } from "@/lib/sample-data";
@@ -62,6 +63,11 @@ export function AppShell({ businessId, children }: { businessId: string; childre
               </div>
             ))}
           </nav>
+          <form action={signOut}>
+            <button type="submit" className="w-full rounded-md px-2 py-2 text-left text-sm text-muted-foreground hover:text-foreground">
+              Sign out
+            </button>
+          </form>
         </SidebarBody>
       </Sidebar>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">

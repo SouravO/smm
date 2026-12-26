@@ -1,0 +1,188 @@
+diff --git a/frontend/README.md b/frontend/README.md
+index 7b96035..55e9f1f 100644
+--- a/frontend/README.md
++++ b/frontend/README.md
+@@ -9,3 +9,10 @@ npm run dev     # http://localhost:3000
+ npm run build
+ npm test        # metric calculations
+ ```
++
++## Sign-in
++Every page except `/login` needs a signed-in user. Put `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `frontend/.env.local`; without them every page fails.
++
++Access is invite-only. In the Supabase dashboard:
++1. Authentication > Sign In / Providers: turn off **Allow new users to sign up**.
++2. Authentication > Users > Add user > Create new user: set an email and password, with **Auto Confirm User** on.
+diff --git a/frontend/app/login/actions.ts b/frontend/app/login/actions.ts
+new file mode 100644
+index 0000000..c60334b
+--- /dev/null
++++ b/frontend/app/login/actions.ts
+@@ -0,0 +1,23 @@
++"use server";
++
++import { redirect } from "next/navigation";
++import { createClient } from "@/lib/supabase/server";
++
++export async function signIn(_error: string, formData: FormData) {
++  const supabase = await createClient();
++  const { error } = await supabase.auth.signInWithPassword({
++    email: String(formData.get("email")),
++    password: String(formData.get("password")),
++  });
++  // One message for wrong credentials, so it does not reveal which emails exist.
++  if (error) {
++    return error.code === "invalid_credentials" ? "Wrong email or password." : "Could not sign in. Try again.";
++  }
++  redirect("/");
++}
++
++export async function signOut() {
++  const supabase = await createClient();
++  await supabase.auth.signOut({ scope: "local" });
++  redirect("/login");
++}
+diff --git a/frontend/app/login/page.tsx b/frontend/app/login/page.tsx
+new file mode 100644
+index 0000000..4a77626
+--- /dev/null
++++ b/frontend/app/login/page.tsx
+@@ -0,0 +1,29 @@
++"use client";
++
++import { useActionState } from "react";
++import { Button } from "@/components/ui/button";
++import { signIn } from "./actions";
++
++const input = "mt-1 w-full rounded-md border bg-background px-2 py-1.5 text-sm";
++
++export default function LoginPage() {
++  const [error, action, pending] = useActionState(signIn, "");
++  return (
++    <main className="mx-auto flex min-h-dvh max-w-xs flex-col justify-center px-4">
++      <h1 className="text-lg font-semibold tracking-tight">Sign in to Marketing OS</h1>
++      <p className="mt-1 text-[13px] text-muted-foreground">Access is by invitation.</p>
++      <form action={action} className="mt-6 flex flex-col gap-4 text-[13px]">
++        <label>
++          Email
++          <input className={input} name="email" type="email" autoComplete="username" required />
++        </label>
++        <label>
++          Password
++          <input className={input} name="password" type="password" autoComplete="current-password" required />
++        </label>
++        <p role="alert" className="text-destructive empty:hidden">{error}</p>
++        <Button type="submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</Button>
++      </form>
++    </main>
++  );
++}
+diff --git a/frontend/components/app-shell.tsx b/frontend/components/app-shell.tsx
+index 87ddad4..388449c 100644
+--- a/frontend/components/app-shell.tsx
++++ b/frontend/components/app-shell.tsx
+@@ -3,6 +3,7 @@
+ import { IconSelector } from "@tabler/icons-react";
+ import { usePathname, useRouter } from "next/navigation";
+ import { useState } from "react";
++import { signOut } from "@/app/login/actions";
+ import { screenIcons } from "@/components/screen-icons";
+ import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
+ import { businesses } from "@/lib/sample-data";
+@@ -62,6 +63,11 @@ export function AppShell({ businessId, children }: { businessId: string; childre
+               </div>
+             ))}
+           </nav>
++          <form action={signOut}>
++            <button type="submit" className="w-full rounded-md px-2 py-2 text-left text-sm text-muted-foreground hover:text-foreground">
++              Sign out
++            </button>
++          </form>
+         </SidebarBody>
+       </Sidebar>
+       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+diff --git a/frontend/lib/supabase/server.ts b/frontend/lib/supabase/server.ts
+new file mode 100644
+index 0000000..b239eaf
+--- /dev/null
++++ b/frontend/lib/supabase/server.ts
+@@ -0,0 +1,22 @@
++import { createServerClient } from "@supabase/ssr";
++import { cookies } from "next/headers";
++
++export async function createClient() {
++  const cookieStore = await cookies();
++  return createServerClient(
++    process.env.NEXT_PUBLIC_SUPABASE_URL!,
++    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
++    {
++      cookies: {
++        getAll: () => cookieStore.getAll(),
++        setAll: (cookiesToSet) => {
++          try {
++            cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
++          } catch {
++            // Server Components cannot write cookies; proxy.ts refreshes them.
++          }
++        },
++      },
++    },
++  );
++}
+diff --git a/frontend/package.json b/frontend/package.json
+index 7ddcf85..d43dd27 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -11,6 +11,8 @@
+   "dependencies": {
+     "@base-ui/react": "^1.10.0",
+     "@fontsource-variable/schibsted-grotesk": "^6.0.0",
++    "@supabase/ssr": "0.12.7",
++    "@supabase/supabase-js": "2.121.0",
+     "@tabler/icons-react": "^3.62.0",
+     "class-variance-authority": "^0.7.1",
+     "cn": "^0.5.2",
+diff --git a/frontend/proxy.ts b/frontend/proxy.ts
+new file mode 100644
+index 0000000..15c70a4
+--- /dev/null
++++ b/frontend/proxy.ts
+@@ -0,0 +1,38 @@
++import { createServerClient } from "@supabase/ssr";
++import { NextResponse, type NextRequest } from "next/server";
++
++// The only sign-in gate: pages are prerendered and hold sample data.
++// Real data also needs Row Level Security and its own membership check (M4).
++export async function proxy(request: NextRequest) {
++  let response = NextResponse.next({ request });
++  let authHeaders: Record<string, string> = {}; // stop auth cookies being cached
++  const supabase = createServerClient(
++    process.env.NEXT_PUBLIC_SUPABASE_URL!,
++    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
++    {
++      cookies: {
++        getAll: () => request.cookies.getAll(),
++        setAll: (cookiesToSet, headers) => {
++          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
++          response = NextResponse.next({ request });
++          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
++          authHeaders = headers;
++          Object.entries(headers).forEach(([key, value]) => response.headers.set(key, value));
++        },
++      },
++    },
++  );
++
++  // Keep this directly after createServerClient: it also refreshes the session.
++  const { data } = await supabase.auth.getClaims();
++  if (data?.claims || request.nextUrl.pathname === "/login") return response;
++
++  const redirect = NextResponse.redirect(new URL("/login", request.url));
++  response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
++  Object.entries(authHeaders).forEach(([key, value]) => redirect.headers.set(key, value));
++  return redirect;
++}
++
++export const config = {
++  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
++};
