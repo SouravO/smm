@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test \"agents/**/*.test.ts\"",
     "typecheck": "tsc",
+    "pull:meta": "node --env-file-if-exists=.env agents/shared/pull-meta.ts",
     "check:provider": "node --env-file-if-exists=.env agents/shared/check-provider.ts"
   },
   "devDependencies": {

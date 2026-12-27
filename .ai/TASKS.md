@@ -15,6 +15,8 @@ One task at a time, in order. Tick a task only when its **Verify** line passes. 
 - [ ] P3 OpenAI provider (C15). Verify: the same tests pass for it; switching `AI_PROVIDER` needs no code change.
 
 ### First agent
+- [ ] P14a Read-only Meta pull with a test token, ahead of order (C8, C12). Verify: stubbed tests pass; a live pull matches Ads Manager; no token in output, git or logs.
+- [ ] P14b "Connect Facebook" on the Settings screen, ahead of order (C9). Local only, read-only, tokens in `data/`. Verify: offline tests pass; a live connect lists the chosen Pages and survives a restart; no token in git or the page.
 - [ ] P4 Synthetic business (labelled synthetic) and a research-quality rubric. Verify: the user approves both.
 - [ ] P5 Research agent: customer and market research from supplied context, structured output (C3). Verify: tests pass on mock; a real run is scored against the rubric and the score recorded.
 - [ ] P6 Business context as a separate input, plus a second synthetic business (C2). Verify: same agent gives business-specific results; a test shows neither prompt contains the other's data.
@@ -37,7 +39,7 @@ One task at a time, in order. Tick a task only when its **Verify** line passes. 
 - [ ] P18 POC review and go/no-go. Verify: decision recorded in `DECISIONS.md`.
 
 ## Frontend (pulled forward)
-Screens use labelled sample data; the matching M tasks connect real data. Details: `docs/frontend-screens.md`.
+Screens show no data until the matching M tasks connect real data. Details: `docs/frontend-screens.md`.
 
 - [x] F1 Aceternity setup and app shell. Verify: builds; every nav link and the business switcher work by mouse and keyboard, including at phone width.
 - [x] F2 Record the screen plan. Verify: `docs/frontend-screens.md` exists.

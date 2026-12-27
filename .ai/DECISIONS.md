@@ -31,6 +31,10 @@
 | Gemini is used for POC testing, through the Interactions API with plain `fetch`, stateless | The user has only a Gemini key; Google recommends this API for new code |
 | Gemini free tier gets synthetic data only | Google may use and human-review free-tier prompts, so real business data (P15) needs the paid tier or another provider |
 
+| "Connect Facebook" is built into the app now, for local use, with tokens in a gitignored file (2026-12-27) | User chose the in-app way; no database yet |
+
+| Sample data is removed; businesses are added in the app and saved in `data/businesses.json`. Replaces the sample-data decisions above (2026-12-27) | The user wants their own companies |
+
 ## Proposed by the architect, accepted when P1 was started (2026-12-26)
 | Decision | Reason |
 |----------|--------|

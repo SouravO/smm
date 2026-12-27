@@ -1,17 +1,20 @@
 "use client";
 
 import { IconSelector } from "@tabler/icons-react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { signOut } from "@/app/login/actions";
 import { screenIcons } from "@/components/screen-icons";
 import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
-import { businesses } from "@/lib/sample-data";
+import type { Business } from "@/lib/businesses";
 import { screens } from "@/lib/screens";
 
 const groups = [...new Set(screens.map((screen) => screen.group))];
 
-export function AppShell({ businessId, children }: { businessId: string; children: React.ReactNode }) {
+type Props = { businessId: string; businesses: Business[]; children: React.ReactNode };
+
+export function AppShell({ businessId, businesses, children }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false); // phone drawer
@@ -40,6 +43,9 @@ export function AppShell({ businessId, children }: { businessId: string; childre
               </select>
               <IconSelector aria-hidden className="pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2 text-muted-foreground" />
             </label>
+            <Link href="/businesses" className="mt-2 block px-2 text-xs text-muted-foreground hover:text-foreground">
+              Manage businesses
+            </Link>
           </div>
           <nav aria-label="Main" className="mt-6 flex flex-1 flex-col gap-5">
             {groups.map((group) => (
@@ -73,9 +79,6 @@ export function AppShell({ businessId, children }: { businessId: string; childre
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex h-11 shrink-0 items-center justify-between gap-3 border-b px-4 md:px-10">
           <p className="truncate text-[13px] text-muted-foreground">{business.name}</p>
-          <p className="shrink-0 text-xs text-muted-foreground" title="These businesses and figures are fictitious.">
-            Sample data
-          </p>
         </header>
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto max-w-5xl px-4 py-8 md:px-10 md:py-10">{children}</div>

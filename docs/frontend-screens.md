@@ -14,10 +14,10 @@ All screens sit under `/b/[businessId]/` except sign-in. "Real data" names the t
 | F8 | Campaigns (`campaigns`), Leads (`leads`), Analytics (`analytics`) | Campaign table, lead list, CPL/CAC trends | Filter; pause or change (needs approval) | M15 to M18 |
 | F9 | Settings (`settings`), Sign-in (`/sign-in`) | Meta connection, members | Connect, invite | M3, M13 |
 
-Built: F3 (Overview). Sample money is in USD.
+Built: F3 (Overview, shows "No data yet" until results are pulled) and `/businesses` (add businesses, connect Facebook, assign a Page and ad account). `/businesses` sits outside `/b/`.
 
 ## Rules for every screen
-- Sample data is labelled on screen and lives only in `frontend/lib/sample-data.ts`.
+- No sample data. A screen without real data says so.
 - Buttons that would publish, spend or call AI are disabled and say why. Nothing pretends to succeed.
 - Each screen has loading, empty and error states.
 - Add shadcn components only when a screen needs them. Charts are chosen at F8.

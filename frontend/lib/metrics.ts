@@ -1,4 +1,7 @@
-import type { Week } from "./sample-data.ts";
+export type Week = { spend: number; leads: number; conversions: number; revenue: number };
+export type Campaign = { name: string; status: "Active" | "Paused"; spend: number; leads: number };
+export type Approval = { title: string; kind: string; detail: string };
+export type Overview = { weeks: Week[]; campaigns: Campaign[]; approvals: Approval[] };
 
 export const PERIOD_WEEKS = 4;
 

@@ -1,6 +1,13 @@
 # Changelog
 
+## 2026-12-27: Businesses page
+- `/businesses`: add businesses, assign each a Page and ad account. Portfolio Pages are now listed. Sample businesses and figures removed. Settings points to the new page.
+
+## 2026-12-27: Connect Facebook (local)
+- Settings screen: connect and disconnect a Facebook login (read-only), listing Pages, linked Instagram and ad accounts. `npm run dev` now listens on localhost only. Not yet tried against Meta.
+
 ## 2026-12-27
+- P14a (in progress): added a read-only Meta pull (`npm run pull:meta`) with offline tests and `docs/meta-access.md`; not run against Meta.
 - P3a: added the Gemini provider (Interactions API, no new dependency) with offline tests; live text call and tool round trip passed. The live test caught a missing function name on tool results, now fixed.
 
 ## 2026-12-26

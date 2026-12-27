@@ -3,8 +3,7 @@ import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { WeeklyChart } from "@/components/weekly-chart";
-import { costPer, PERIOD_WEEKS, summarize } from "@/lib/metrics";
-import { overviews } from "@/lib/sample-data";
+import { costPer, type Overview, PERIOD_WEEKS, summarize } from "@/lib/metrics";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const usdCents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -39,8 +38,17 @@ function SectionTitle({ title, href, link }: { title: string; href: string; link
   );
 }
 
-export function OverviewScreen({ businessId }: { businessId: string }) {
-  const data = overviews[businessId];
+export function OverviewScreen({ businessId, data }: { businessId: string; data?: Overview }) {
+  if (!data) {
+    return (
+      <>
+        <PageHeader title="Overview" description={`Last ${PERIOD_WEEKS} weeks vs previous ${PERIOD_WEEKS}`} />
+        <p className="border-t pt-6 text-sm text-muted-foreground">
+          No data yet. Results are not pulled into this screen. <Link href="/businesses" className="underline">Check connected accounts</Link>.
+        </p>
+      </>
+    );
+  }
   const base = `/b/${businessId}`;
   const leads = summarize(data.weeks, "leads");
 
@@ -136,7 +144,7 @@ export function OverviewScreen({ businessId }: { businessId: string }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-muted-foreground">Approval is off for sample data.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Approval is not built yet.</p>
             </>
           )}
         </section>

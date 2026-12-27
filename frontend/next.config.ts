@@ -6,8 +6,6 @@ const nextConfig: NextConfig = {
   turbopack: { root: import.meta.dirname },
   cacheComponents: true,
   partialPrefetching: true,
-  // No business picker yet: the root goes to the first sample business.
-  redirects: async () => [{ source: "/", destination: "/b/sample-perfume", permanent: false }],
 };
 
 export default nextConfig;

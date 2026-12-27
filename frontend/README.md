@@ -1,6 +1,6 @@
 # Frontend
 
-Next.js + TypeScript dashboard with Tailwind CSS, shadcn/ui and Aceternity UI. It has its own `package.json`. The Overview screen uses sample data and the others are empty states; see [the screen plan](../docs/frontend-screens.md).
+Next.js + TypeScript dashboard with Tailwind CSS, shadcn/ui and Aceternity UI. It has its own `package.json`. Businesses are added and connected on `/businesses`; the dashboard screens have no data yet; see [the screen plan](../docs/frontend-screens.md).
 
 ```sh
 cd frontend

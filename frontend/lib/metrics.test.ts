@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { costPer, PERIOD_WEEKS, summarize } from "./metrics.ts";
-import { businesses, overviews } from "./sample-data.ts";
+import { costPer, summarize } from "./metrics.ts";
 
 test("cost ratios come from period totals and never divide by zero", () => {
   const week = (spend: number, conversions: number) => ({ spend, conversions, leads: 0, revenue: 0 });
@@ -13,16 +12,4 @@ test("cost ratios come from period totals and never divide by zero", () => {
   assert.equal(cost.change, 1); // previous period was 10
   assert.equal(costPer(50, 0), null);
   assert.equal(summarize(weeks, "leads").change, null); // previous total is zero
-});
-
-test("sample campaigns add up to the current period", () => {
-  for (const { id } of businesses) {
-    const { weeks, campaigns } = overviews[id];
-    const current = weeks.slice(-PERIOD_WEEKS);
-    const sum = (rows: { spend: number; leads: number }[], key: "spend" | "leads") =>
-      rows.reduce((total, row) => total + row[key], 0);
-
-    assert.equal(sum(campaigns, "spend"), sum(current, "spend"), id);
-    assert.equal(sum(campaigns, "leads"), sum(current, "leads"), id);
-  }
 });
