@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { addBusiness, assignAccounts, readBusinesses } from "@/lib/businesses";
+import { copyLocalData } from "@/lib/import";
 import { readConnections } from "@/lib/meta";
 import { requireSignIn } from "@/lib/session";
 
@@ -25,4 +26,16 @@ export async function assign(formData: FormData) {
     pick("adAccountId", connections.flatMap((c) => c.adAccounts)),
   );
   redirect(ok ? "/businesses?saved=1" : "/businesses?error=taken");
+}
+
+export async function importData() {
+  await requireSignIn();
+  let result = "imported";
+  try {
+    await copyLocalData();
+  } catch (error) {
+    console.error("Copy failed:", (error as Error).message);
+    result = "import-failed";
+  }
+  redirect(`/businesses?copy=${result}`);
 }

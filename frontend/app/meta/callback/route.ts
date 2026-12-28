@@ -1,8 +1,10 @@
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { config, connect, ORIGIN, saveConnection } from "@/lib/meta";
+import { requireSignIn } from "@/lib/session";
 
 export async function GET(request: NextRequest) {
+  await requireSignIn();
   const jar = await cookies();
   const state = jar.get("meta-state")?.value;
   jar.delete("meta-state");

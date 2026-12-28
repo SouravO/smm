@@ -1,4 +1,8 @@
-// shortcut: a dummy login with a public password and a forgeable cookie. It only
-// keeps casual visitors out; replace with Supabase Auth (M3) at MVP, before any real data.
+// Real sign-in and database are switched on deliberately, after the owner's account exists;
+// having the Supabase address set is not enough, or nobody could sign in.
+export const usesSupabase = () => process.env.USE_SUPABASE === "true";
+
+// shortcut: a dummy login with a public password and a forgeable cookie, used only without
+// Supabase settings. Delete it, and file storage for results, after the first real sign-in.
 export const DUMMY_USER = { username: "Admin", password: "admin@123" };
 export const SESSION_COOKIE = "dummy-session";

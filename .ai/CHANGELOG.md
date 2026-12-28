@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29: Supabase sign-in and database (switched off)
+- Two tables with owner-only access, email sign-in, database storage behind `USE_SUPABASE`, and a one-time copy of local data. Not yet used with a real account.
+
 ## 2026-12-29: planner (live runs pending)
 - Calendar screen: draft the next seven days of posts and ad ideas from the owner's notes. A used-up daily AI limit now has its own message.
 

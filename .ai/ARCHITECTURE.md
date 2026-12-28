@@ -56,3 +56,6 @@ Results and conversions → Postgres → analytics → memory → next run
 | Agent orchestration code becomes hard to maintain | Evaluate an agent framework |
 | Retrieval over memory is inadequate | Vector search (pgvector in Supabase first) |
 | AI cost or latency too high | Caching, cheaper models per task |
+
+## Current storage (2026-12-29)
+With `USE_SUPABASE=true`, businesses and saved results are rows in `businesses` and `business_documents`, read and written as the signed-in user so Row Level Security applies; `frontend/lib/store.ts` is the only switch point. Facebook logins remain in `data/`. Agents do not import Supabase.

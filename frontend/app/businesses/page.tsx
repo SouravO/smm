@@ -6,7 +6,9 @@ import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { readBusinesses } from "@/lib/businesses";
 import { config, readConnections } from "@/lib/meta";
-import { add, assign } from "./actions";
+import { canImport } from "@/lib/import";
+import { requireSignIn } from "@/lib/session";
+import { add, assign, importData } from "./actions";
 
 const messages: Record<string, string> = {
   connected: "Facebook connected.",
@@ -15,6 +17,8 @@ const messages: Record<string, string> = {
   saved: "Saved.",
   name: "Enter a name that is not already used.",
   taken: "That Page or ad account already belongs to another business.",
+  imported: "Copied to the database. Every copy matches the file on this computer.",
+  "import-failed": "The copy did not finish or did not match. Your files are unchanged; the reason is in the terminal.",
 };
 const muted = "text-sm text-muted-foreground";
 const field = "mt-1 block w-full rounded-md border bg-background px-2 py-1.5 text-sm";
@@ -35,13 +39,14 @@ export default function Page({ searchParams }: PageProps<"/businesses">) {
 
 async function Content({ searchParams }: Pick<PageProps<"/businesses">, "searchParams">) {
   await connection(); // both files change while the app runs
+  await requireSignIn(); // the Facebook logins are a local file, outside the database rules
   const query = await searchParams;
   const [businesses, connections] = await Promise.all([readBusinesses(), readConnections()]);
   // Two logins can share the same account, so list each ID once.
   const unique = <T extends { id: string }>(list: T[]) => [...new Map(list.map((item) => [item.id, item])).values()];
   const pages = unique(connections.flatMap((c) => c.pages));
   const adAccounts = unique(connections.flatMap((c) => c.adAccounts));
-  const key = [query.meta, query.error, query.saved && "saved"].find((v) => typeof v === "string");
+  const key = [query.meta, query.error, query.saved && "saved", query.copy].find((v) => typeof v === "string");
 
   return (
     <div className="flex flex-col gap-8">
@@ -49,6 +54,12 @@ async function Content({ searchParams }: Pick<PageProps<"/businesses">, "searchP
 
       <section className="border-t pt-6">
         {businesses.length === 0 && <p className={muted}>No businesses yet. Add your first one below.</p>}
+        {(await canImport(businesses)) && (
+          <form action={importData} className="my-4">
+            <Button type="submit">Copy the data from this computer</Button>
+            <p className={`mt-2 ${muted}`}>Uploads your businesses and saved results to Supabase. The Facebook login stays here.</p>
+          </form>
+        )}
         {businesses.map((business) => (
           <form key={`${business.id}-${business.pageId}-${business.adAccountId}`} action={assign} className="mb-6 border-b pb-6">
             <input type="hidden" name="id" value={business.id} />

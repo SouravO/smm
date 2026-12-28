@@ -34,6 +34,11 @@ On 2026-12-29 the Content screen checked synthetic test files on free-tier Gemin
 ## Planner (P14f, not finished)
 Built on 2026-12-29 (`agents/planner`, Calendar screen). Offline tests and build pass; the screen was checked with synthetic data, since deleted. No live run: free-tier `gemini-helium` allows 20 requests a day and they were used up (503, then 429). After it resets, do the three runs in TASKS. The creative reviewer has still not been tried on a real creative.
 
+## Supabase step 1 (in progress, M3 and M4 not ticked)
+Built on 2026-12-29: `businesses` and `business_documents` tables (migration in `supabase/migrations/`, applied to project `uuydufmldvrzykugkabr`), owner-only Row Level Security checked with two synthetic users in a rolled-back transaction, email sign-in, and storage through `frontend/lib/store.ts`. It is switched off until `USE_SUPABASE=true` is in `frontend/.env.local`. No data has been uploaded. The Facebook login stays in `data/`. Not run: a real sign-in, the database reads and writes from the app, and the copy.
+
+Order from here: (1) owner turns off public sign-up (it was still on) and adds their user with Auto Confirm; (2) check sign-up is off and one user exists; (3) set `USE_SUPABASE=true`, owner signs in; (4) owner presses "Copy the data from this computer" on `/businesses`; (5) check the three businesses, then remove the copy action (`lib/import.ts`), the dummy login and, after asking, the old result files. Then encrypt the Facebook login.
+
 ## Known limitations
 - Free-tier AI: 20 requests a day for the model, shared by Analyse, Research, Check it and Plan the week.
 - The researcher sees captions, likes, comments and follower counts of the latest 25 posts. No web search, competitor ads, reach or images.

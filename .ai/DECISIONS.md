@@ -46,6 +46,8 @@
 | Competitor research reads public Instagram figures through Meta business discovery (2026-12-29) | Permitted source, free, no scraping |
 | No Gemini Google Search grounding yet (2026-12-29) | Docs list it as unavailable on the free tier for this model, and its terms limit storing and analysing results, which a saved report does |
 | Creative files are sent inline to the AI, capped at 14 MB, and not stored (2026-12-29) | Simplest; only the review is kept. Use the Files API for longer videos |
+| Owner approved storing business data in the existing Supabase project (2026-12-29) | Needed before the app can be hosted |
+| Results are stored as one JSON document per business and kind, each business owned by one user | Mirrors the former files; split into tables when something needs to query inside them |
 | POC experiment launched manually in Ads Manager | No Meta integration needed to validate |
 
 ## Unresolved
