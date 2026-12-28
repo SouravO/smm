@@ -5,6 +5,8 @@ const BASE = "https://graph.facebook.com/v27.0/";
 
 type Row = Record<string, any>;
 
+export const isUsername = (value: string) => /^[A-Za-z0-9._]{1,30}$/.test(value);
+
 export function createMeta(token: string, fetchFn = fetch) {
   async function get(path: string, params: Record<string, string> = {}, accessToken = token): Promise<any> {
     const url = new URL(path, BASE);
@@ -36,7 +38,7 @@ export function createMeta(token: string, fetchFn = fetch) {
     );
 
   async function page(pageId: string) {
-    const info = await get(pageId, { fields: "name,access_token,instagram_business_account" });
+    const info = await get(pageId, { fields: "name,category,about,followers_count,access_token,instagram_business_account" });
     const pageToken: string = info.access_token;
     const instagramId: string | undefined = info.instagram_business_account?.id;
 
@@ -69,8 +71,15 @@ export function createMeta(token: string, fetchFn = fetch) {
       );
     };
 
+    const profile = () =>
+      get(instagramId!, { fields: "username,biography,website,followers_count,follows_count,media_count" });
+
     return {
       name: info.name,
+      category: info.category,
+      about: info.about,
+      followers: info.followers_count,
+      profile: instagramId ? await attempt(profile()) : undefined,
       posts: await attempt(posts()),
       instagram: instagramId ? await attempt(media()) : "No Instagram business account linked to this Page",
     };
@@ -92,7 +101,24 @@ export function createMeta(token: string, fetchFn = fetch) {
     };
   }
 
+  // Public figures of other business or creator accounts, asked through our own Instagram account.
+  async function competitors(pageId: string, usernames: string[]) {
+    const info = await get(pageId, { fields: "instagram_business_account" });
+    const id: string | undefined = info.instagram_business_account?.id;
+    if (!id) throw new Error("No Instagram business account linked to this Page");
+    const fields = "username,biography,followers_count,media_count,media.limit(25){caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink}";
+    return Promise.all(
+      usernames.map(async (username): Promise<Row> => {
+        // The name goes inside the `fields` expression, so nothing but a username may get there.
+        if (!isUsername(username)) return { username, error: "Not an Instagram username" };
+        const found = await attempt(get(id, { fields: `business_discovery.username(${username}){${fields}}` }));
+        return "error" in found ? { username, error: found.error } : { ...found.business_discovery, username };
+      }),
+    );
+  }
+
   return {
+    competitors,
     // What this token can see, without any tokens in the result.
     async list() {
       const pick = async (path: string, fields: string) =>

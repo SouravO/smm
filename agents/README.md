@@ -1,6 +1,6 @@
 # Agents
 
-No agents yet. The provider interface, the providers and the selector are in `shared/`.
+`analyst/` reviews one business's Meta results. `researcher/` compares a business with competitors it names. `reviewer/` checks a creative before it is posted. `planner/` drafts the next week. The provider interface, the providers and the selector are in `shared/`.
 
 ```
 agents/

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29: planner (live runs pending)
+- Calendar screen: draft the next seven days of posts and ad ideas from the owner's notes. A used-up daily AI limit now has its own message.
+
+## 2026-12-29: creative reviewer
+- Content screen: check a poster, carousel or video and its caption before posting. Providers accept images and video; upload limit raised to 15 MB.
+
+## 2026-12-29: competitor research
+- Research screen: save a short brief and up to five competitors, compare public Instagram figures, and get AI findings linked to posts.
+
+## 2026-12-28: live results and analyst agent
+- Overview: Refresh data shows each business's real Instagram profile, posts and ad results. Analyse runs `agents/analyst` on Gemini and suggests the next three posts. Turbopack root is now the repository.
+
 ## 2026-12-27: Businesses page
 - `/businesses`: add businesses, assign each a Page and ad account. Portfolio Pages are now listed. Sample businesses and figures removed. Settings points to the new page.
 

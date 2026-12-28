@@ -41,6 +41,11 @@
 | POC runs from a local command with data in files | Tests the intelligence before building a platform |
 | Tests with the built-in `node:test`; TypeScript and `@types/node` as the only dev dependencies | Fewest dependencies |
 | Metrics calculated in code, not by the model | Accurate, testable numbers |
+| Agents run in Next.js server code for now; Turbopack root is the repository | The dashboard needs to call them; revisit at M8 |
+| On 2026-12-28 the owner allowed real account data on free-tier Gemini for the time being, and will enable billing later | Accepted risk: Google may keep and review it. Turn off with `GEMINI_ALLOW_FREE_TIER` |
+| Competitor research reads public Instagram figures through Meta business discovery (2026-12-29) | Permitted source, free, no scraping |
+| No Gemini Google Search grounding yet (2026-12-29) | Docs list it as unavailable on the free tier for this model, and its terms limit storing and analysing results, which a saved report does |
+| Creative files are sent inline to the AI, capped at 14 MB, and not stored (2026-12-29) | Simplest; only the review is kept. Use the Files API for longer videos |
 | POC experiment launched manually in Ads Manager | No Meta integration needed to validate |
 
 ## Unresolved

@@ -29,7 +29,7 @@ An agent is a function: **input + business context + provider + tools → struct
 - **Provider interface:** one small interface (messages and tool definitions in; text, tool calls, stop reason and token usage out) with `mock`, `anthropic`, `gemini` and (P3) `openai` implementations. Opaque `providerContent` is copied back unchanged across turns. `AI_PROVIDER` and the model variables are read server-side only.
 - **Data interfaces:** agents read business context and memory through interfaces. POC: local files. MVP: Supabase adapters.
 - **Runtime:** POC agents run from a local command (no server). This keeps them movable to Edge Functions, Next.js server code or a later Node.js backend. Use only APIs that work in both Node and Deno, or isolate the difference in an adapter.
-- **Frontend package:** `frontend/` has its own `package.json` and limits Turbopack to its folder. If it needs to import `agents/` (M8), revisit `turbopack.root`.
+- **Frontend package:** `frontend/` has its own `package.json`. It imports `agents/` from server code, so `turbopack.root` is the repository.
 
 ## Data flow (MVP)
 ```

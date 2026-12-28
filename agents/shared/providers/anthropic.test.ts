@@ -106,3 +106,16 @@ test("reports refusal and cut-off replies without tool calls", async () => {
   assert.equal(cutOff.stopReason, "max_tokens");
   assert.deepEqual(cutOff.toolCalls, []);
 });
+
+test("sends images, and refuses video rather than dropping it", async () => {
+  const bodies: any[] = [];
+  const client = { messages: { create: async (body: any) => (bodies.push(body), { content: [], stop_reason: "end_turn", usage: { input_tokens: 0, output_tokens: 0 } }) } };
+  const provider = createAnthropicProvider("m", client as any);
+  const ask = (mimeType: string) =>
+    provider.generate({ messages: [{ role: "user", text: "hi", media: [{ mimeType, data: "AA" }] }], maxOutputTokens: 10 });
+
+  await ask("image/png");
+  assert.equal(bodies[0].messages[0].content[0].source.media_type, "image/png");
+  await assert.rejects(ask("video/mp4"), /cannot read/);
+  assert.equal(bodies.length, 1);
+});

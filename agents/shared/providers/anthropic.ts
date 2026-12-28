@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { GenerateResponse, Message, Provider } from "../provider.ts";
+import type { GenerateResponse, Media, Message, Provider } from "../provider.ts";
 
 const STOP_REASONS: Record<string, GenerateResponse["stopReason"]> = {
   end_turn: "end",
@@ -71,7 +71,10 @@ function toAnthropicMessages(messages: Message[]): Anthropic.MessageParam[] {
     toolResults = undefined;
 
     if (message.role === "user") {
-      result.push({ role: "user", content: message.text });
+      result.push({
+        role: "user",
+        content: message.media?.length ? [...message.media.map(toImage), { type: "text", text: message.text }] : message.text,
+      });
     } else if (message.providerContent) {
       result.push({ role: "assistant", content: message.providerContent as Anthropic.ContentBlockParam[] });
     } else {
@@ -85,4 +88,12 @@ function toAnthropicMessages(messages: Message[]): Anthropic.MessageParam[] {
     }
   }
   return result;
+}
+
+// Refused rather than dropped, so a review is never written about a file the model did not get.
+function toImage({ mimeType, data }: Media): Anthropic.ImageBlockParam {
+  if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(mimeType)) {
+    throw new Error(`The AI provider cannot read ${mimeType}`);
+  }
+  return { type: "image", source: { type: "base64", media_type: mimeType as "image/png", data } };
 }

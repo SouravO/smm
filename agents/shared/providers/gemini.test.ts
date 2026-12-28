@@ -99,3 +99,16 @@ test("cut-off replies have no tool calls; failures and HTTP errors throw", async
   await assert.rejects(provider.generate(request), /nope/);
   await assert.rejects(provider.generate(request), /429.*quota exceeded/);
 });
+
+test("sends images and video with the text, using Gemini's name for iPhone video", async () => {
+  const { provider, requests } = stubbed({ status: "completed", steps: [] });
+
+  const media = [{ mimeType: "image/png", data: "AA" }, { mimeType: "video/quicktime", data: "BB" }];
+  await provider.generate({ messages: [{ role: "user", text: "hi", media }], maxOutputTokens: 50 });
+
+  assert.deepEqual(requests[0].body.input[0].content, [
+    { type: "text", text: "hi" },
+    { type: "image", mime_type: "image/png", data: "AA" },
+    { type: "video", mime_type: "video/mov", data: "BB" },
+  ]);
+});

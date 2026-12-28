@@ -34,6 +34,7 @@ test("follows every campaign page using cursors", async () => {
 test("pulls only the selected Page, keeps going after a failed metric, and saves no token", async () => {
   const { meta, asked } = stubbed({
     "10": { name: "Perfume", access_token: "page-secret", instagram_business_account: { id: "20" } },
+    "20": { username: "shop", followers_count: 7 },
     "10/published_posts": { data: [{ id: "10_1", message: "hi" }] },
     // "10_1/insights" is missing, so it fails.
     "20/media": { data: [{ id: "30", media_product_type: "REELS" }] },
@@ -42,6 +43,7 @@ test("pulls only the selected Page, keeps going after a failed metric, and saves
 
   const result: any = await meta.pull({ pageId: "10" });
 
+  assert.equal(result.page.profile.followers_count, 7);
   assert.match(result.page.posts[0].insights.error, /nope/);
   assert.deepEqual(result.page.instagram[0].insights, { reach: 5 });
   assert.doesNotMatch(JSON.stringify(result), /secret/);
@@ -60,4 +62,14 @@ test("lists accounts without their tokens and reports errors without the URL", a
   assert.deepEqual(result.pages, [{ id: "10", name: "Perfume" }]);
   assert.match(JSON.stringify(result.adAccounts), /500/);
   assert.doesNotMatch(JSON.stringify(result), /secret/);
+});
+
+test("competitor lookups refuse anything but a username and keep going after a failure", async () => {
+  const { meta, asked } = stubbed({ "10": { instagram_business_account: { id: "20" } } });
+
+  const [bad, missing] = await meta.competitors("10", ["a){id},me{token", "nobody"]);
+
+  assert.match(bad.error, /Not an Instagram username/);
+  assert.match(missing.error, /nope/);
+  assert.equal(asked.length, 2); // the Page, then only the valid name
 });

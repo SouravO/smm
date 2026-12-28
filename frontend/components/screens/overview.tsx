@@ -38,14 +38,12 @@ function SectionTitle({ title, href, link }: { title: string; href: string; link
   );
 }
 
-export function OverviewScreen({ businessId, data }: { businessId: string; data?: Overview }) {
+export function OverviewScreen({ businessId, data, children }: { businessId: string; data?: Overview; children?: React.ReactNode }) {
   if (!data) {
     return (
       <>
-        <PageHeader title="Overview" description={`Last ${PERIOD_WEEKS} weeks vs previous ${PERIOD_WEEKS}`} />
-        <p className="border-t pt-6 text-sm text-muted-foreground">
-          No data yet. Results are not pulled into this screen. <Link href="/businesses" className="underline">Check connected accounts</Link>.
-        </p>
+        <PageHeader title="Overview" description="What your connected accounts show" />
+        {children}
       </>
     );
   }

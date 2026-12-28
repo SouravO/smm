@@ -71,7 +71,12 @@ function toSteps(messages: Message[]): unknown[] {
   );
   return messages.flatMap((message): unknown[] => {
     if (message.role === "user") {
-      return [{ type: "user_input", content: [{ type: "text", text: message.text }] }];
+      const media = (message.media ?? []).map(({ mimeType, data }) => ({
+        type: mimeType.startsWith("video/") ? "video" : "image",
+        mime_type: mimeType === "video/quicktime" ? "video/mov" : mimeType, // Gemini's name for iPhone video
+        data,
+      }));
+      return [{ type: "user_input", content: [{ type: "text", text: message.text }, ...media] }];
     }
     if (message.role === "tool") {
       return [{ type: "function_result", call_id: message.toolCallId, name: names.get(message.toolCallId), result: message.result, is_error: message.isError }];

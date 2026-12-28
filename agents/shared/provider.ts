@@ -13,8 +13,11 @@ export interface ToolCall {
   input: unknown; // produced by a model: validate before using
 }
 
+// An image or video sent with a user message; `data` is base64.
+export type Media = { mimeType: string; data: string };
+
 export type Message =
-  | { role: "user"; text: string }
+  | { role: "user"; text: string; media?: Media[] }
   | { role: "assistant"; text: string; toolCalls?: ToolCall[]; providerContent?: unknown }
   | { role: "tool"; toolCallId: string; result: string; isError?: boolean };
 

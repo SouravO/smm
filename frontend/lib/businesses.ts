@@ -1,7 +1,9 @@
 // The user's businesses and which Page and ad account belongs to each. Server code only.
 import { dataFile, readList, writeList } from "./store.ts";
 
-export type Business = { id: string; name: string; pageId?: string; adAccountId?: string };
+// `guessed` marks a brief the owner has not checked yet.
+export type Brief = { sells: string; area: string; customer: string; goal: string; competitors: string[]; guessed?: boolean };
+export type Business = { id: string; name: string; pageId?: string; adAccountId?: string; brief?: Brief };
 
 const FILE = dataFile("businesses.json");
 
@@ -16,6 +18,15 @@ export async function addBusiness(name: string, file = FILE) {
   let id = slug;
   for (let n = 2; list.some((b) => b.id === id); n++) id = `${slug}-${n}`;
   await writeList(file, [...list, { id, name: clean }]);
+  return true;
+}
+
+export async function saveBrief(id: string, brief: Brief, file = FILE) {
+  const list = await readBusinesses(file);
+  const business = list.find((b) => b.id === id);
+  if (!business) return false;
+  business.brief = brief;
+  await writeList(file, list);
   return true;
 }
 

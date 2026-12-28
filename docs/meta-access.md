@@ -20,10 +20,9 @@ Use only accounts you manage, or with the owner's written permission.
 ## Connect from the app
 1. Put `META_APP_ID` and `META_APP_SECRET` in `frontend/.env.local`, then restart `npm run dev`.
 2. Open `http://localhost:3000/businesses` > Connect Facebook, then add a business and pick its Page.
-   Meta leaves Pages held by a business portfolio out of `me/accounts`; the app reads them by ID from `debug_token` (seen live 2026-12-27, no `business_management` needed).
+   Meta leaves Pages held by a business portfolio out of `me/accounts`; the app reads them by ID from `debug_token` (seen live 2026-12-27, no `business_management` needed). An ad account held by a portfolio is listed by `me/adaccounts` with `ads_read` alone (seen live 2026-12-28).
 3. A different Facebook login needs a role on the app first (app > App roles).
 
 ## Unverified
-- `me/adaccounts`, post metric names, and the `action_type` values for leads and purchases.
-- Whether ad accounts held by a business portfolio need `business_management` (Pages do not).
+- Post metric names, and the `action_type` values for leads and purchases.
 - The Explorer screens (they require a login).
