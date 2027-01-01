@@ -37,3 +37,16 @@ export async function readDocument(db: Db, business: string, name: string) {
 export async function writeDocument(db: Db, business: string, name: string, value: unknown) {
   check(await db.from("business_documents").upsert({ business_id: business, name, value, updated_at: new Date().toISOString() }));
 }
+
+export async function readConnectionRows(db: Db): Promise<{ token: string; details: Record<string, any> }[]> {
+  return check(await db.from("meta_connections").select("token,details").order("user_id"));
+}
+
+export async function writeConnectionRow(db: Db, userId: string, token: string, details: unknown) {
+  check(await db.from("meta_connections").upsert({ user_id: userId, token, details }));
+}
+
+// A real delete: "Disconnect" must not leave the token behind.
+export async function deleteConnectionRow(db: Db, userId: string) {
+  check(await db.from("meta_connections").delete().eq("user_id", userId));
+}

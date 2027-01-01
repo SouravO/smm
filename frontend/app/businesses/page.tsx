@@ -106,7 +106,7 @@ async function Content({ searchParams }: Pick<PageProps<"/businesses">, "searchP
       <section className="border-t pt-6">
         <h2 className="font-semibold">Facebook logins</h2>
         <p className={muted}>
-          Read-only. To add a new company: Connect Facebook → Edit settings (not Continue) → current Pages only → tick the
+          Lets the app read results and create or change ads. To add a new company: Connect Facebook → Edit settings (not Continue) → current Pages only → tick the
           new Page and its Instagram, keeping the others ticked.
         </p>
         {connections.map((c) => (

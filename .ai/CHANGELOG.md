@@ -1,5 +1,63 @@
 # Changelog
 
+## 2027-01-02: Leads screen
+
+- Add people who contacted a business, set their status, delete them. Analytics shows leads from ads and cost per lead.
+- Lead details stay in `data/`, per business, and are not sent to the AI.
+
+## 2027-01-02: Analytics screen
+
+- Ad spend, reach, clicks and conversations for 90 days, totals and by day, read live from Meta. Cost per lead still needs the Leads screen.
+
+## 2027-01-02: corrected slides
+
+- "Make corrected slides" rewrites the four slides with ticked fixes and the owner's facts, drawn in the BTB Hiring design (`lib/slides.ts`, needs Google Chrome). Old slides stay until chosen.
+- The ad writer now separates real fixes from questions, and leaves brand styling alone.
+- Only BTB Hiring has a design.
+
+## 2027-01-01: ad writer fills the Run ad form
+
+- Upload slides, then `agents/adwriter` suggests caption, place, job-ad choice and poster fixes; code suggests a test budget. Every field is editable before review.
+- A caption with [blanks] cannot be run.
+
+## 2027-01-01: Run ad screen
+
+- Campaigns page: upload slides and a caption, pick a city or state, budget and days, review, then Approve. Launched ads can be paused there.
+- Budget is checked against Meta's minimum, the account's remaining money and a ₹5,000 guard. The campaign is switched on last.
+- Known limits: Instagram message ads only, India only, ages 18-65, 40 km around a city.
+
+## 2027-01-01: run on the laptop
+
+- Added `Start Marketing OS.command` (double-click to start and open the app).
+
+## 2027-01-01: ready to go online (step 1)
+
+- Saved Facebook tokens are encrypted (AES-256-GCM, `TOKEN_KEY`); the local file was re-saved that way.
+- New `meta_connections` table (owner-only RLS), applied to the Supabase project.
+- A production build always uses Supabase sign-in, so the dummy login cannot go online.
+- `APP_URL` sets the Facebook return address. The data import also copies the Facebook login.
+
+## 2027-01-01: ad status on the dashboard
+
+- The Overview now lists each ad with its status and Meta's rejection message, including rejected ads with no results.
+- Known limit: Meta's API returned no policy name for the rejected ads; only Ads Manager showed it.
+
+## 2027-01-01: ad results on the dashboard
+
+- The Overview showed no ads because its data was pulled before the ads ran. Refreshed and re-analysed BTB Hiring.
+- The empty ads message now says which date the data is from.
+- Known limits: Meta's `last_30d` leaves out today; rejected ads have no results, so they are not listed.
+
+## 2026-12-30: second ad attempt
+- Ad A restarted until 1 Jan. A redrawn Ad B was rejected by Meta again and is switched off.
+
+## 2026-12-29: ads permission
+- "Connect Facebook" now also asks for `ads_management`. No ad has been created through the API yet: a paused test campaign and ad set were, but the ad needs the Meta app in Live mode.
+
+## 2026-12-29: first ad test published
+- Two BTB Hiring ads (owner's version and the app's version) published by hand in Ads Manager; results not yet in.
+- Ad A paused after ₹4.73 spend while Meta re-reviews Ad B.
+
 ## 2026-12-29: Supabase sign-in and database (switched off)
 - Two tables with owner-only access, email sign-in, database storage behind `USE_SUPABASE`, and a one-time copy of local data. Not yet used with a real account.
 

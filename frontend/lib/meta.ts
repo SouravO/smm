@@ -1,15 +1,17 @@
-// "Connect Facebook": read-only Meta login. Server code only; tokens never go to the browser.
+// "Connect Facebook": Meta login. The token can create and change ads (ads_management). Server code only; tokens never go to the browser.
 // Meta takes tokens and the app secret in the URL, so URLs must never be logged.
 //
-// shortcut: local development only, behind the dummy login, with tokens in a plain
-// local file. Before deploying: real sign-in (M3) and encrypted per-business storage (M13).
-import { dataFile, readList, writeList } from "./store.ts";
+// Tokens are encrypted when TOKEN_KEY is set, and kept in the database when Supabase is on.
+import { usesSupabase } from "./auth.ts";
+import { seal, unseal } from "./secret.ts";
+import { database, dataFile, readList, writeList } from "./store.ts";
 
-export const ORIGIN = "http://localhost:3000";
+// The address people open the app at. Meta sends them back to it after login.
+export const ORIGIN = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 const REDIRECT_URI = `${ORIGIN}/meta/callback`;
 const GRAPH = "https://graph.facebook.com/v27.0/";
-const SCOPES = "ads_read,pages_show_list,pages_read_engagement,instagram_basic,instagram_manage_insights";
-const FILE = dataFile("meta-connections.json");
+const SCOPES = "ads_management,ads_read,pages_show_list,pages_read_engagement,instagram_basic,instagram_manage_insights";
+export const CONNECTIONS_FILE = dataFile("meta-connections.json");
 
 export type Connection = {
   userId: string;
@@ -23,7 +25,9 @@ export type Connection = {
 
 export function config(env: Record<string, string | undefined> = process.env) {
   const { META_APP_ID: appId, META_APP_SECRET: secret, META_LOGIN_CONFIG_ID: configId, NODE_ENV } = env;
-  return NODE_ENV !== "production" && appId && secret ? { appId, secret, configId } : null;
+  // Online, no login is offered unless its token can be stored encrypted.
+  const safe = NODE_ENV !== "production" || env.TOKEN_KEY;
+  return safe && appId && secret ? { appId, secret, configId } : null;
 }
 type Config = NonNullable<ReturnType<typeof config>>;
 
@@ -86,14 +90,34 @@ export async function connect({ appId, secret }: Config, code: string, fetchFn =
   };
 }
 
-export const readConnections = (file = FILE) => readList<Connection>(file);
+// Only the app's own list goes to the database; tests pass their own files.
+const inDatabase = (file: string) => file === CONNECTIONS_FILE && usesSupabase();
 
-// One entry per Facebook login, so several logins can be connected side by side.
-export async function saveConnection(connection: Connection, file = FILE) {
-  const others = (await readConnections(file)).filter((c) => c.userId !== connection.userId);
-  await writeList(file, [...others, connection]);
+export async function readConnections(file = CONNECTIONS_FILE): Promise<Connection[]> {
+  if (inDatabase(file)) {
+    const { db, readConnectionRows } = await database();
+    return (await readConnectionRows(db)).map((row) => ({ ...(row.details as Connection), token: unseal(row.token) }));
+  }
+  return (await readList<Connection>(file)).map((c) => ({ ...c, token: unseal(c.token) }));
 }
 
-export async function removeConnection(userId: string, file = FILE) {
-  await writeList(file, (await readConnections(file)).filter((c) => c.userId !== userId));
+const sealed = (c: Connection) => ({ ...c, token: process.env.TOKEN_KEY ? seal(c.token) : c.token });
+
+// One entry per Facebook login, so several logins can be connected side by side.
+export async function saveConnection(connection: Connection, file = CONNECTIONS_FILE) {
+  if (inDatabase(file)) {
+    const { db, writeConnectionRow } = await database();
+    const { token, ...details } = connection;
+    return writeConnectionRow(db, connection.userId, seal(token), details);
+  }
+  const others = (await readConnections(file)).filter((c) => c.userId !== connection.userId);
+  await writeList(file, [...others, connection].map(sealed));
+}
+
+export async function removeConnection(userId: string, file = CONNECTIONS_FILE) {
+  if (inDatabase(file)) {
+    const { db, deleteConnectionRow } = await database();
+    return deleteConnectionRow(db, userId);
+  }
+  await writeList(file, (await readConnections(file)).filter((c) => c.userId !== userId).map(sealed));
 }

@@ -63,3 +63,6 @@
 | Where do agents run in the MVP: Edge Functions or Next.js server code? | M8 |
 | Which image generation provider? | M11 |
 | Which country are we in? It affects Meta Muse access (Meta describes a US developer preview for Muse Spark) and privacy obligations. | M17, R7 |
+
+## 2027-01-01: Facebook tokens
+Tokens are encrypted by the app with `TOKEN_KEY` before they are saved, in the file or in Supabase. A lost key means connecting Facebook again.

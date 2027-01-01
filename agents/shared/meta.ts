@@ -98,6 +98,11 @@ export function createMeta(token: string, fetchFn = fetch) {
         fields: "campaign_id,campaign_name,spend,impressions,reach,clicks,actions,date_start,date_stop",
         limit: "100",
       }),
+      // Rejected ads have no results, so statuses are read separately.
+      ads: await attempt(all(`${accountId}/ads`, {
+        fields: "name,effective_status,issues_info,ad_review_feedback,campaign{name},adset{end_time}",
+        limit: "100",
+      })),
     };
   }
 

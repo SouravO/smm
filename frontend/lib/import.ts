@@ -2,6 +2,8 @@
 import { isDeepStrictEqual } from "node:util";
 import { usesSupabase } from "./auth.ts";
 import { readBusinesses, type Business } from "./businesses.ts";
+import { CONNECTIONS_FILE, saveConnection, type Connection } from "./meta.ts";
+import { unseal } from "./secret.ts";
 import { dataFile, readJson, readLocal, writeJson } from "./store.ts";
 
 const NAMES = ["snapshot", "analysis", "competitors", "research", "draft", "review", "plan-input", "plan"];
@@ -25,6 +27,9 @@ export async function copyLocalData() {
       await writeJson(file, value);
       if (!isDeepStrictEqual(await readJson(file), value)) throw new Error(`${business.id}/${name} does not match its file`);
     }
+  }
+  for (const connection of (await readLocal<Connection[]>(CONNECTIONS_FILE)) ?? []) {
+    await saveConnection({ ...connection, token: unseal(connection.token) });
   }
   const saved = await readBusinesses();
   if (!wanted.every((b) => saved.some((s) => isDeepStrictEqual(s, JSON.parse(JSON.stringify(b)))))) {

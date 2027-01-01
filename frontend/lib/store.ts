@@ -17,7 +17,7 @@ function rows(file: string) {
 }
 
 // Loaded only when needed: the client depends on Next.js, which the tests run without.
-async function database() {
+export async function database() {
   const [{ createClient }, queries] = await Promise.all([import("./supabase.ts"), import("./database.ts")]);
   return { db: await createClient(), ...queries };
 }

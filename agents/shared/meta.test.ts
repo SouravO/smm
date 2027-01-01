@@ -23,11 +23,13 @@ test("follows every campaign page using cursors", async () => {
     act_1: { name: "Shop", currency: "INR" },
     "act_1/insights": { data: [{ spend: "1" }], paging: { cursors: { after: "c2" }, next: "https://x?access_token=user-secret" } },
     "act_1/insights?c2": { data: [{ spend: "2" }], paging: { cursors: { after: "c3" } } },
+    "act_1/ads": { data: [{ effective_status: "DISAPPROVED" }] },
   });
 
   const result: any = await meta.pull({ adAccountId: "act_1" });
 
   assert.deepEqual(result.ads.campaigns, [{ spend: "1" }, { spend: "2" }]);
+  assert.deepEqual(result.ads.ads, [{ effective_status: "DISAPPROVED" }]);
   assert.equal(result.page, undefined);
 });
 

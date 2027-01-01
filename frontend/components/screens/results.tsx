@@ -3,6 +3,7 @@ import { analyseData, refreshData } from "@/app/b/[businessId]/actions";
 import { SubmitButton } from "@/components/submit-button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Finding } from "../../../agents/analyst/run.ts";
+import { adStatus } from "@/lib/ad-status";
 import type { Report, Snapshot } from "@/lib/results";
 
 const messages: Record<string, string> = {
@@ -53,7 +54,7 @@ export function Results({ businessId, snapshot, report, aiProblem, result }: {
   const ads = snapshot?.ads;
   const money = (value: unknown) =>
     value === undefined ? "—" : new Intl.NumberFormat("en-IN", { style: "currency", currency: ads.currency }).format(Number(value));
-  const problems = [page?.error, profile?.error, page?.instagram?.error, page?.posts?.error, ads?.error].filter(Boolean);
+  const problems = [page?.error, profile?.error, page?.instagram?.error, page?.posts?.error, ads?.error, ads?.ads?.error].filter(Boolean);
 
   return (
     <div className="space-y-10">
@@ -161,7 +162,7 @@ export function Results({ businessId, snapshot, report, aiProblem, result }: {
         <section aria-label="Ads" className="border-t pt-6">
           <h2 className="text-lg font-medium">Ads, last 30 days</h2>
           {ads.campaigns.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">No ads have run in this account.</p>
+            <p className="mt-2 text-sm text-muted-foreground">No ad results in the 30 days before {day(snapshot!.pulledAt)}. Press Refresh data for newer ones.</p>
           ) : (
             <Table className="mt-4">
               <TableHeader>
@@ -184,6 +185,22 @@ export function Results({ businessId, snapshot, report, aiProblem, result }: {
                 ))}
               </TableBody>
             </Table>
+          )}
+          {Array.isArray(ads.ads) && ads.ads.length > 0 && (
+            <div className="mt-6">
+              <h3 className="text-sm font-medium">Status of each ad, on {day(snapshot!.pulledAt)}</h3>
+              <ul className="mt-2 divide-y text-sm">
+                {ads.ads.map((ad: Snapshot) => {
+                  const { status, reason } = adStatus(ad, snapshot!.pulledAt);
+                  return (
+                    <li key={ad.id} className="py-2">
+                      <p>{ad.campaign?.name ?? ad.name} · <span className={status === "Rejected" ? "text-bad" : "text-muted-foreground"}>{status}</span></p>
+                      {reason && <p className="mt-1 max-w-prose text-muted-foreground">{reason}</p>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
         </section>
       )}
